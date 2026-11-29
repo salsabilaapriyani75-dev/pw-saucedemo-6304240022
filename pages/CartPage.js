@@ -10,4 +10,9 @@ export class CartPage {
   async checkout() {
     await this.checkoutButton.click();
   }
+
+  async removeItem(productName) {
+    const slug = productName.replace(/\s+/g, '-').toLowerCase();
+    await this.page.getByTestId(`remove-${slug}`).click();
+  }
 }
